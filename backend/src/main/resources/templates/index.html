@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${appName} + ' - 首页'">首页</title>
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="logo" th:text="${appName}">Backend</h1>
+            <nav>
+                <ul class="site-nav">
+                    <li><a href="/" class="active">首页</a></li>
+                    <li><a href="#">文档</a></li>
+                    <li><a href="#">关于</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h2 th:text="${welcomeMessage}">欢迎使用</h2>
+            <p>Spring Boot + Thymeleaf 后端服务已就绪。</p>
+        </div>
+    </section>
+
+    <main class="content">
+        <div class="container">
+            <h2 class="section-title">系统概览</h2>
+            <div class="card-grid">
+                <article class="card">
+                    <h3>Web 服务</h3>
+                    <p>基于 Spring MVC 提供页面与 REST 接口能力。</p>
+                </article>
+                <article class="card">
+                    <h3>模板引擎</h3>
+                    <p>使用 Thymeleaf 渲染服务端 HTML 页面。</p>
+                </article>
+                <article class="card">
+                    <h3>开发工具</h3>
+                    <p>DevTools 支持热重载，便于本地开发与调试。</p>
+                </article>
+            </div>
+
+            <div class="info-panel">
+                <h2 class="section-title">运行信息</h2>
+                <dl>
+                    <dt>应用名称</dt>
+                    <dd th:text="${appName}">backend</dd>
+                    <dt>服务端口</dt>
+                    <dd th:text="${serverPort}">8080</dd>
+                    <dt>当前时间</dt>
+                    <dd th:text="${currentTime}">2026-06-24</dd>
+                </dl>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; <span th:text="${year}">2026</span> <span th:text="${appName}">Backend</span>. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
