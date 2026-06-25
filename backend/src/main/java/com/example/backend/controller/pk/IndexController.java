@@ -1,4 +1,4 @@
-package com.example.backend.controller;
+package com.example.backend.controller.pk;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -9,7 +9,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
-public class HomeController {
+public class IndexController {
 
     @Value("${spring.application.name}")
     private String appName;
@@ -22,7 +22,8 @@ public class HomeController {
         model.addAttribute("appName", appName);
         model.addAttribute("welcomeMessage", "欢迎使用 " + appName);
         model.addAttribute("serverPort", serverPort);
-        model.addAttribute("currentTime", LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
+        model.addAttribute("currentTime", LocalDateTime.now()
+                .format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
         model.addAttribute("year", LocalDateTime.now().getYear());
         return "index";
     }
